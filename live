@@ -1,0 +1,10 @@
+#!/bin/sh
+# live: apply batman to every terminal of this user that is open right now.
+# The palette is sent as OSC 4 (16 colours) and urxvt's OSC 704/706/707
+# (italic, bold, underline); only the display changes, programs are untouched.
+seq='\033]4;0;#000000\007\033]4;1;#505050\007\033]4;2;#686868\007\033]4;3;#808080\007\033]4;4;#585858\007\033]4;5;#707070\007\033]4;6;#888888\007\033]4;7;#a0a0a0\007\033]4;8;#383838\007\033]4;9;#787878\007\033]4;10;#909090\007\033]4;11;#b0b0b0\007\033]4;12;#989898\007\033]4;13;#a8a8a8\007\033]4;14;#c0c0c0\007\033]4;15;#e0e0e0\007\033]706;#e0e0e0\007\033]707;#c0c0c0\007\033]704;#b0b0b0\007'
+n=0
+for t in /dev/pts/[0-9]*; do
+	[ -O "$t" ] && [ -w "$t" ] && printf "$seq" > "$t" 2>/dev/null && n=$((n + 1))
+done
+echo "batman applied to $n terminal(s)"

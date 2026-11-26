@@ -1,0 +1,30 @@
+! batman: a colourless terminal palette with sixteen distinct grays.
+! Background #000000, foreground #a0a0a0; bright slots climb to #e0e0e0.
+
+*.background: #000000
+*.foreground: #a0a0a0
+*.cursorColor: #a0a0a0
+
+*.color0: #000000
+*.color1: #505050
+*.color2: #686868
+*.color3: #808080
+*.color4: #585858
+*.color5: #707070
+*.color6: #888888
+*.color7: #a0a0a0
+*.color8: #383838
+*.color9: #787878
+*.color10: #909090
+*.color11: #b0b0b0
+*.color12: #989898
+*.color13: #a8a8a8
+*.color14: #c0c0c0
+*.color15: #e0e0e0
+
+! urxvt: bold, underline and italic text get their own steps.
+URxvt.colorBD: #e0e0e0
+URxvt.colorUL: #c0c0c0
+URxvt.colorIT: #b0b0b0
+URxvt.highlightColor: #202020
+URxvt.highlightTextColor: #e0e0e0
